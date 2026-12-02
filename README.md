@@ -38,6 +38,35 @@ docker compose up --build
 
 Open <http://localhost:8080>. The API is also on <http://localhost:5000>.
 
+## Deploy to Vercel and Render
+
+This project includes a Render Blueprint for the API and PostgreSQL database,
+and a Vercel SPA rewrite configuration for the frontend.
+
+**Render API and database**
+
+1. In Render, create a new Blueprint from this GitHub repository and select
+   `render.yaml`.
+2. Set `CORS_ORIGINS` to the Vercel production URL when prompted. You can update
+   it in the API service's environment settings after deploying the frontend.
+3. Deploy the Blueprint. Render generates `JWT_SECRET` and connects the API to
+   PostgreSQL automatically. The API health check is
+   `/actuator/health`.
+
+**Vercel frontend**
+
+1. Import the same GitHub repository into Vercel and set the project root
+   directory to `frontend`.
+2. Set `VITE_API_URL` to `https://<your-render-api>.onrender.com/api` and
+   `VITE_CURRENCY` to the currency to display (for example, `USD`).
+3. Deploy the project, then ensure Render's `CORS_ORIGINS` contains the exact
+   Vercel production origin (for example, `https://your-project.vercel.app`).
+
+The included Render Blueprint uses free services for a demo. Free Render
+PostgreSQL databases expire after 30 days, and free web services may spin down
+when idle. Do not use this configuration for persistent production data; select
+a paid database plan before storing important expenses.
+
 ## Run locally without Docker
 
 You need Java 17+, Node 18+ and a PostgreSQL database.
